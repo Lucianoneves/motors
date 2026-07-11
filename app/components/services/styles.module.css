@@ -1,0 +1,166 @@
+
+
+.containerAbout{ /* Para o container do sobre a empresa */
+    width: 100%; 
+    display: flex;  
+    flex-direction: column; 
+    align-items: center; 
+    justify-content: space-between; 
+    gap: 20px; 
+    margin:  34px 0;
+    padding-top: 55px;
+
+}
+
+
+.title{
+    text-align: center;
+    font-size: 24px;
+    font-weight: 600;
+    color: #000;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    margin-left: 35px;
+}
+
+.innerAbout{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 14px;
+    width: 100%; 
+    
+    p{ /* Para o texto do sobre a empresa */
+        line-height: 150%;
+    }
+}
+
+
+
+.bannerAbout{ /* Para a imagem do sobre a empresa */
+    position: relative; 
+    width: 300px; 
+    height: 350px;
+}
+
+.imageAbout{ 
+    object-fit: cover; 
+    width: 300px;
+    height: 350px;
+    border-radius: 10px;
+}
+
+.containerAbout { /* Para o título do sobre a empresa */
+  .title{
+    font-size: 24px;
+    font-weight: 600;
+    color: #000;
+    text-align: center;
+  }
+}
+
+@media (min-width: 640px) { /* Para a imagem do sobre a empresa */
+    .containerAbout{
+        flex-direction: row; 
+        gap: 32px; 
+
+        .title{
+            align-self: flex-start;
+        }
+    }
+}
+
+@media (min-width: 768px) { /* Para a imagem do sobre a empresa */
+    .innerAbout{
+        p{
+            align-items: flex-start;
+            max-width: 80%;
+        }
+    }
+
+    .bannerAbout{
+        width: 600px; 
+        height: 450px;
+    }
+}
+
+
+/*Serviço AREA */
+
+.servicesTitle{ /* Para o título dos serviços */
+    text-transform: uppercase; 
+    color: #000;
+    margin:  40px 0 24px 0;
+    text-align: center; 
+    font-size: 24px;
+}
+
+.innerService{
+  position: relative; 
+  width: 100%; 
+  height: 280px;
+  overflow: hidden; /* Para esconder o overflow da imagem */
+  border-radius: 10px;
+}
+
+.imageService{ /* Para a imagem do serviço */
+    object-fit: cover;  
+    border-radius: 10px; 
+    transition: all 0.3s ease;
+}
+
+.services{
+    display: grid;
+    gap: 24px;
+    grid-template-columns: 1fr;
+}
+
+.service{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 0;
+}
+
+.service p{ /* Para o texto do serviço */
+    text-align: center;
+    margin-top: 8px 0;
+    font-size: 18px;
+    transition: all 0.3s ease;
+}
+
+.innerService:hover .imageService{
+    transform: scale(1.2);
+}
+
+.service:hover p{
+    font-weight: bold;
+}
+
+
+/*Responsividade*/ 
+
+@media (min-width: 640px) {
+    .services{
+        grid-template-columns: repeat(2, 1fr);
+        align-items: start;
+    }
+
+    .innerService{
+        width: 100%;
+        height: 200px;
+    }
+
+    .servicesTitle{
+        margin-top: 54px;
+        font-size: 30px;
+    }
+}
+
+@media (min-width: 1024px) {
+    .services{
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+  
