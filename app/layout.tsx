@@ -13,10 +13,27 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-export const metadata: Metadata = {
+export const metadata: Metadata = { /*metadata é um objeto que contém informações sobre a página*/
   title: "DevMotors - Oficina Especializada em Carros",
   description: "Oficina Especializada em Carros",
-};
+  keywords: "oficina, carros, motores, reparos, manutenção, vendas, compra, aluguel",
+  openGraph: {
+    title: "DevMotors - Oficina Especializada em Carros",
+    images: [`${process.env.NEXT_PUBLIC_URL}/logo.jpg`],
+  },
+    robots:{
+      index: true,
+      follow: true,
+      nocache: true,
+      googleBot: { 
+        index: true,
+        follow: true,
+        noimageindex: true,
+      },
+    },
+      
+  }
+
 
 export default function RootLayout({
   children,

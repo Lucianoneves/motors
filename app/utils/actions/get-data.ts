@@ -1,3 +1,4 @@
+import { redirect } from "next/navigation";
 import { HomeObject } from "../home.type";
 import { PostObject, PostProps } from "../post.type";
 
@@ -53,23 +54,31 @@ export async function getItemBySlug(itemSlug: string): Promise<PostObject> {
 
     const url = `${baseUrl}?${queryParams.toString()}`;
 
-    try {
-        const res = await fetch(url, { next: { revalidate: 120 } });
+    const res = await fetch(url, { next: { revalidate: 120 } });
 
-        if (!res.ok) {
-            throw new Error("Failed to fetch item data");
-        }
-
-        const data = (await res.json()) as PostProps;
-        const post = data.objects?.[0];
-
-        if (!post) {
-            throw new Error("Nenhum objeto encontrado para este slug");
-        }
-
-        return post;
-    } catch (error) {
-        console.error("Erro ao buscar item pelo slug:", error);
-        throw new Error("Erro ao buscar item pelo slug");
+    if (!res.ok) {
+        redirect("/");
     }
+
+    const text = await res.text();
+
+    if (!text) {
+        redirect("/");
+    }
+
+    let data: PostProps;
+
+    try {
+        data = JSON.parse(text) as PostProps;
+    } catch {
+        redirect("/");
+    }
+
+    const post = data.objects?.[0];
+
+    if (!post) {
+        redirect("/");
+    }
+
+    return post;
 }
